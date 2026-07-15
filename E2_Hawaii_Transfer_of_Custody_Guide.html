@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E2 Hawaii Transfer of Custody Guide</title>
+<style>
+  :root {
+    --blue: #1c5b8f;
+    --blue-dark: #123f66;
+    --green: #1e7a4a;
+    --amber: #a6650a;
+    --red: #a3312a;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --border: #dde3ea;
+    --text: #1f2937;
+    --muted: #5b6472;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 32px 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 680px; }
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-size: 22px;
+    margin: 0 0 6px;
+    color: var(--blue-dark);
+  }
+  .header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .progress .seg {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    transition: background 0.25s;
+  }
+  .progress .seg.active { background: var(--blue); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 26px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .step { display: none; }
+  .step.visible { display: block; animation: fade 0.2s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .step h2 {
+    font-size: 18px;
+    margin: 0 0 8px;
+    color: var(--blue-dark);
+  }
+  .step .sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fbfcfd;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover { border-color: var(--blue); background: #f0f6fb; }
+  .option .opt-desc {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  .option strong { font-weight: 600; }
+  .info-banner {
+    background: #eef4fa;
+    border: 1px solid #cfe0ee;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--blue-dark);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .checklist-item {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .checklist-item:hover { border-color: var(--blue); }
+  .checklist-item.checked {
+    border-color: var(--green);
+    background: #f1f9f4;
+  }
+  .checklist-item .box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: white;
+    transition: all 0.15s;
+  }
+  .checklist-item.checked .box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checklist-item .body strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+  .checklist-item .body span.desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+    display: block;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .tag.you { background: #dbeafe; color: var(--blue-dark); }
+  .tag.either { background: #fdf1dc; color: var(--amber); }
+  .dep-note {
+    font-size: 12.5px;
+    color: var(--amber);
+    margin-top: 6px;
+    display: block;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .btn-back {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 4px;
+  }
+  .btn-back:hover { color: var(--text); }
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-primary:disabled {
+    background: #b9c4cf;
+    cursor: not-allowed;
+  }
+  .result-box {
+    border-radius: 10px;
+    padding: 18px 18px;
+    margin-top: 4px;
+  }
+  .result-box.success {
+    background: #f1f9f4;
+    border: 1.5px solid var(--green);
+  }
+  .result-box.pending {
+    background: #fdf6ea;
+    border: 1.5px solid var(--amber);
+  }
+  .result-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+  .result-box.success h3 { color: var(--green); }
+  .result-box.pending h3 { color: var(--amber); }
+  .result-box p { margin: 0 0 6px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .result-box ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+  .stop-box {
+    background: #fbeeed;
+    border: 1.5px solid var(--red);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .stop-box h3 { margin: 0 0 8px; color: var(--red); font-size: 16px; }
+  .stop-box p { margin: 0; font-size: 14px; line-height: 1.55; }
+  .badge-role {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .badge-role b { color: var(--blue-dark); }
+  .restart-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: var(--blue);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Transfer of Custody — E2 Hawaii</h1>
+    <p>Step-by-step guide for subrecipients transferring a client record between agencies</p>
+  </div>
+
+  <div class="progress" id="progressBar">
+    <div class="seg" data-seg="1"></div>
+    <div class="seg" data-seg="2"></div>
+    <div class="seg" data-seg="3"></div>
+    <div class="seg" data-seg="4"></div>
+  </div>
+
+  <div class="card">
+
+    <!-- STEP 1: Screening -->
+    <div class="step visible" data-step="1">
+      <h2>Step 1: Determine the situation</h2>
+      <p class="sub">Before starting a Transfer of Custody, the case manager(s) coordinating the transfer must determine why the client is changing agencies.</p>
+
+      <button class="option" onclick="goTo(2)">
+        <strong>The client is simply moving from one agency to another</strong>
+        <span class="opt-desc">The client is already engaged in care and is continuing services under a different agency.</span>
+      </button>
+      <button class="option" onclick="showReengage()">
+        <strong>The client is re-engaging in care entirely</strong>
+        <span class="opt-desc">This is not a straightforward transfer — a fresh re-engagement is taking place.</span>
+      </button>
+    </div>
+
+    <!-- RE-ENGAGE STOP STATE -->
+    <div class="step" data-step="reengage">
+      <h2>Not a standard transfer</h2>
+      <div class="stop-box">
+        <h3>Contact the RW administrative team</h3>
+        <p>Since the client is re-engaging in care entirely — rather than simply moving between agencies — this does not follow the standard Transfer of Custody process. Contact the RW administrative team to determine next steps before proceeding.</p>
+      </div>
+      <span class="restart-link" onclick="restart()">&larr; Start over</span>
+    </div>
+
+    <!-- STEP 2: Role -->
+    <div class="step" data-step="2">
+      <h2>Step 2: Confirm coordination</h2>
+      <p class="sub">Case manager(s) from the <strong>outgoing agency</strong> and the <strong>receiving agency</strong> should now begin the transfer process and coordinate directly with one another. Which agency are you coordinating from?</p>
+
+      <button class="option" onclick="setRole('outgoing')">
+        <strong>Outgoing agency</strong>
+        <span class="opt-desc">The client's current agency — the one the client is transferring from.</span>
+      </button>
+      <button class="option" onclick="setRole('receiving')">
+        <strong>Receiving agency</strong>
+        <span class="opt-desc">The agency the client is transferring to.</span>
+      </button>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo(1)">&larr; Back</button>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- STEP 3: Document checklist -->
+    <div class="step" data-step="3">
+      <h2>Step 3: Complete the required documents</h2>
+      <div class="badge-role" id="roleBadge"></div>
+      <div class="info-banner">
+        Three documents must be uploaded into E2 Hawaii. All three are required. Check off each one as it's completed — coordinate with your counterpart at the other agency so nothing is missed or duplicated.
+      </div>
+
+      <div class="checklist-item" id="doc1" onclick="toggleDoc(1)">
+        <div class="box" id="box1"></div>
+        <div class="body">
+          <span class="tag you" id="tag1">Outgoing agency</span>
+          <strong>PHI authorization — outgoing agency</strong>
+          <span class="desc">The outgoing agency uploads a PHI authorization into E2 Hawaii authorizing the receiving agency to access the client's chart.</span>
+        </div>
+      </div>
+
+      <div class="checklist-item" id="doc2" onclick="toggleDoc(2)">
+        <div class="box" id="box2"></div>
+        <div class="body">
+          <span class="tag you" id="tag2">Receiving agency</span>
+          <strong>PHI authorization — receiving agency</strong>
+          <span class="desc">Once the receiving agency has access to the chart, it uploads its own PHI authorization for the outgoing agency.</span>
+          <span class="dep-note">Requires Document 1 to be completed first — chart access must be granted before this can be uploaded.</span>
+        </div>
+      </div>
+
+      <div class="checklist-item" id="doc3" onclick="toggleDoc(3)">
+        <div class="box" id="box3"></div>
+        <div class="body">
+          <span class="tag either">Either agency</span>
+          <strong>Transfer of Custody authorization</strong>
+          <span class="desc">Either agency can upload this — it doesn't matter who. It is absolutely essential and must be completed regardless of who submits it.</span>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo(2)">&larr; Back</button>
+        <button class="btn-primary" onclick="goTo(4)">Check status &rarr;</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Result -->
+    <div class="step" data-step="4">
+      <h2>Step 4: Status</h2>
+      <div id="resultArea"></div>
+      <div class="nav-row">
+        <button class="btn-back" onclick="goTo(3)">&larr; Back to checklist</button>
+        <span></span>
+      </div>
+      <span class="restart-link" onclick="restart()">&larr; Start over</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let state = {
+    role: null,
+    docs: { 1: false, 2: false, 3: false }
+  };
+
+  function setSegActive(n) {
+    document.querySelectorAll('#progressBar .seg').forEach(seg => {
+      seg.classList.toggle('active', parseInt(seg.dataset.seg) <= n);
+    });
+  }
+
+  function goTo(step) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+    document.querySelector('.step[data-step="' + step + '"]').classList.add('visible');
+    if (typeof step === 'number') setSegActive(step);
+    if (step === 3) updateRoleBadge();
+    if (step === 4) renderResult();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showReengage() {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+    document.querySelector('.step[data-step="reengage"]').classList.add('visible');
+    setSegActive(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setRole(role) {
+    state.role = role;
+    goTo(3);
+  }
+
+  function updateRoleBadge() {
+    const badge = document.getElementById('roleBadge');
+    const label = state.role === 'outgoing' ? 'Outgoing agency' : 'Receiving agency';
+    badge.innerHTML = 'Viewing as: <b>' + label + '</b>';
+
+    document.getElementById('tag1').textContent = 'Outgoing agency';
+    document.getElementById('tag2').textContent = 'Receiving agency';
+    document.getElementById('tag1').className = 'tag ' + (state.role === 'outgoing' ? 'you' : 'either');
+    document.getElementById('tag2').className = 'tag ' + (state.role === 'receiving' ? 'you' : 'either');
+  }
+
+  function toggleDoc(n) {
+    state.docs[n] = !state.docs[n];
+    const item = document.getElementById('doc' + n);
+    const box = document.getElementById('box' + n);
+    item.classList.toggle('checked', state.docs[n]);
+    box.innerHTML = state.docs[n] ? '&#10003;' : '';
+  }
+
+  function renderResult() {
+    const allDone = state.docs[1] && state.docs[2] && state.docs[3];
+    const area = document.getElementById('resultArea');
+
+    if (allDone) {
+      area.innerHTML = `
+        <div class="result-box success">
+          <h3>All documents complete</h3>
+          <p>The outgoing PHI authorization, receiving PHI authorization, and Transfer of Custody authorization have all been uploaded into E2 Hawaii.</p>
+          <p><strong>Next step:</strong> Reach out to the RW administrative team to request the Transfer of Custody.</p>
+        </div>`;
+    } else {
+      const missing = [];
+      if (!state.docs[1]) missing.push('PHI authorization from the outgoing agency (grants receiving agency chart access)');
+      if (!state.docs[2]) missing.push('PHI authorization from the receiving agency (requires chart access first)');
+      if (!state.docs[3]) missing.push('Transfer of Custody authorization (either agency)');
+
+      area.innerHTML = `
+        <div class="result-box pending">
+          <h3>Not yet ready</h3>
+          <p>The following item(s) still need to be completed before requesting a Transfer of Custody:</p>
+          <ul>${missing.map(m => '<li>' + m + '</li>').join('')}</ul>
+          <p>Coordinate with your counterpart at the other agency, complete the remaining document(s) in E2 Hawaii, then return here to confirm.</p>
+        </div>`;
+    }
+  }
+
+  function restart() {
+    state = { role: null, docs: { 1: false, 2: false, 3: false } };
+    [1,2,3].forEach(n => {
+      document.getElementById('doc' + n).classList.remove('checked');
+      document.getElementById('box' + n).innerHTML = '';
+    });
+    goTo(1);
+  }
+</script>
+</body>
+</html>
